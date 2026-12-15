@@ -1,0 +1,24 @@
+identity:
+  name: get_state_carrier_summary
+  author: listingrail
+  label:
+    en_US: Get State FMCSA Carrier Summary
+  description:
+    en_US: Get live newly authorized motor carrier counts and fleet/contact coverage for a US state.
+description:
+  human:
+    en_US: Return live newly authorized motor carrier counts, total power units, drivers, phone and email fill rates, fleet tier breakdown, and latest authority date for a US state.
+  llm: "Return a live summary of newly authorized FMCSA motor carriers for one US state: carrier count, total power units, total drivers, phone and email fill rates, fleet tier breakdown, and latest authority date. Accepts a two-letter state code or state name."
+parameters:
+  - name: state
+    type: string
+    required: true
+    label:
+      en_US: US state
+    human_description:
+      en_US: Two-letter state code such as TX or full state name such as Texas.
+    llm_description: Two-letter US state code (TX, CA, FL) or state name (Texas, California, Florida).
+    form: llm
+extra:
+  python:
+    source: tools/get_state_carrier_summary.py

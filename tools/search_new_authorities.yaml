@@ -1,0 +1,95 @@
+identity:
+  name: search_new_authorities
+  author: listingrail
+  label:
+    en_US: Search New FMCSA Motor Carrier Authorities
+  description:
+    en_US: Search newly authorized US DOT / FMCSA motor carriers by state, fleet tier, cargo, authority class, recency, or keyword.
+description:
+  human:
+    en_US: Search newly authorized US DOT / FMCSA motor carriers by state, fleet tier, cargo type, authority class, recency in days, or USDOT/name/city keyword.
+  llm: Search the live US DOT / FMCSA Company Census feed for newly authorized motor carriers. Filter by two-letter US state or 'all', fleet tier (owner_operator, small_fleet, mid_size, enterprise), cargo substring such as Hazmat or Refrigerated, authority class (for_hire or private), days since authority was added, and a free-text keyword matching USDOT number, legal name, DBA, or city.
+parameters:
+  - name: state
+    type: string
+    required: false
+    default: all
+    label:
+      en_US: US state
+    human_description:
+      en_US: Two-letter state code such as TX, CA, or FL, or 'all' for nationwide.
+    llm_description: Two-letter US state code (TX, CA, FL, ...) or 'all' for nationwide.
+    form: llm
+  - name: fleet_tier
+    type: select
+    required: false
+    default: all
+    options:
+      - all
+      - owner_operator
+      - small_fleet
+      - mid_size
+      - enterprise
+    label:
+      en_US: Fleet tier
+    human_description:
+      en_US: Filter carriers by power-unit fleet size tier.
+    llm_description: Fleet size tier filter. Use 'all' when no fleet filter is needed.
+    form: llm
+  - name: cargo
+    type: string
+    required: false
+    default: all
+    label:
+      en_US: Cargo
+    human_description:
+      en_US: Cargo substring such as Hazmat, Refrigerated, or General Freight; use 'all' for any cargo.
+    llm_description: Cargo classification substring such as Hazmat, Refrigerated, or General Freight, or 'all'.
+    form: llm
+  - name: authority_class
+    type: select
+    required: false
+    default: all
+    options:
+      - all
+      - for_hire
+      - private
+    label:
+      en_US: Authority class
+    human_description:
+      en_US: Filter by Authorized For-Hire or Private Property authority.
+    llm_description: "Authority class filter: all, for_hire, or private."
+    form: llm
+  - name: days
+    type: number
+    required: false
+    default: 30
+    label:
+      en_US: Added within days
+    human_description:
+      en_US: Only return carriers authorized within the last N days (1 to 365).
+    llm_description: Only return carriers added within the last N days. Typical values are 1, 7, 14, and 30.
+    form: llm
+  - name: search
+    type: string
+    required: false
+    default: ""
+    label:
+      en_US: Keyword
+    human_description:
+      en_US: Free-text filter matching USDOT number, legal name, DBA name, or city.
+    llm_description: Free-text keyword matching USDOT number, legal name, DBA name, or city.
+    form: llm
+  - name: limit
+    type: number
+    required: false
+    default: 10
+    label:
+      en_US: Row limit
+    human_description:
+      en_US: Maximum rows to return (up to 15 in public preview, up to 100 with an API key).
+    llm_description: Maximum number of carrier rows to return, from 1 to 100. Public preview returns at most 15.
+    form: llm
+extra:
+  python:
+    source: tools/search_new_authorities.py

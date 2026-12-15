@@ -1,0 +1,25 @@
+identity:
+  name: list_states_coverage
+  author: listingrail
+  label:
+    en_US: List US State Coverage Counts
+  description:
+    en_US: List newly authorized FMCSA motor carrier counts across all 50 US states and DC.
+description:
+  human:
+    en_US: List tracked newly authorized FMCSA motor carrier counts across all 50 US states plus DC, sorted by carrier volume.
+  llm: List newly authorized FMCSA motor carrier counts across all 50 US states and DC, sorted by carrier volume descending. Use top_n to limit the list.
+parameters:
+  - name: top_n
+    type: number
+    required: false
+    default: 51
+    label:
+      en_US: Number of states
+    human_description:
+      en_US: Number of states to return, from 1 to 51.
+    llm_description: Number of states to return, from 1 to 51. The default 51 returns every state plus DC.
+    form: llm
+extra:
+  python:
+    source: tools/list_states_coverage.py

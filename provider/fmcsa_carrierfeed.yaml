@@ -1,0 +1,31 @@
+identity:
+  author: listingrail
+  name: fmcsa_carrierfeed
+  label:
+    en_US: FMCSA CarrierFeed
+  description:
+    en_US: "Live newly authorized US DOT / FMCSA motor carrier lookup, daily carrier search, state summaries, and Hazmat/cargo filtering across all 50 US states and DC. Public preview works without a key; an optional API key unlocks unmasked contact fields and higher row limits."
+  icon: icon.svg
+  tags:
+    - business
+    - search
+tools:
+  - tools/search_new_authorities.yaml
+  - tools/lookup_usdot.yaml
+  - tools/get_state_carrier_summary.yaml
+  - tools/list_states_coverage.yaml
+  - tools/get_feed_stats.yaml
+credentials_for_provider:
+  api_key:
+    type: secret-input
+    required: false
+    label:
+      en_US: FMCSA CarrierFeed API key (optional)
+    placeholder:
+      en_US: Paste your Starter or Pro API key, or leave blank for the public preview
+    help:
+      en_US: Leave blank to use the free public preview (masked contact fields, up to 15 rows per search). A Starter or Pro API key unlocks unmasked phone, email, officer name and street address, and up to 100 rows per call.
+    url: https://fmcsa.listingrail.com/portal
+extra:
+  python:
+    source: provider/fmcsa_carrierfeed.py

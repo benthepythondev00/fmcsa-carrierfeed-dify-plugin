@@ -1,0 +1,15 @@
+identity:
+  name: get_feed_stats
+  author: listingrail
+  label:
+    en_US: Get FMCSA CarrierFeed Live Stats
+  description:
+    en_US: Get overall FMCSA CarrierFeed database statistics and freshness.
+description:
+  human:
+    en_US: "Get overall FMCSA CarrierFeed statistics: tracked active carriers, last 24 hour and 7 day authority grants, latest add date, phone and email fill rates, and state coverage."
+  llm: "Get live FMCSA CarrierFeed database statistics: total tracked active carriers, recent 24 hour and 7 day authority grants, latest authority add date, phone and email fill percentages, and state coverage. Takes no input."
+parameters: []
+extra:
+  python:
+    source: tools/get_feed_stats.py

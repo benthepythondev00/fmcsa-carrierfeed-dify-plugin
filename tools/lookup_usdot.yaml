@@ -1,0 +1,24 @@
+identity:
+  name: lookup_usdot
+  author: listingrail
+  label:
+    en_US: Look Up Motor Carrier by USDOT Number
+  description:
+    en_US: Look up a specific US motor carrier by USDOT number.
+description:
+  human:
+    en_US: Look up a US motor carrier by USDOT number and return legal name, DBA, status, address, fleet size, cargo flags, Hazmat indicator, authority date, and contact fields.
+  llm: Look up one US motor carrier by USDOT number. Returns legal name, DBA, status, physical address, power units, drivers, fleet tier, cargo types, Hazmat flag, authority add date, and owner contact details (masked in public preview, unmasked with an API key).
+parameters:
+  - name: dot_number
+    type: string
+    required: true
+    label:
+      en_US: USDOT number
+    human_description:
+      en_US: Numeric USDOT number such as 4356789.
+    llm_description: The carrier's numeric USDOT number, for example 4356789.
+    form: llm
+extra:
+  python:
+    source: tools/lookup_usdot.py

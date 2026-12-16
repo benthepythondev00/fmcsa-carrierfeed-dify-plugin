@@ -25,11 +25,21 @@ parameters:
     required: false
     default: all
     options:
-      - all
-      - owner_operator
-      - small_fleet
-      - mid_size
-      - enterprise
+      - value: all
+        label:
+          en_US: All
+      - value: owner_operator
+        label:
+          en_US: Owner-Operator
+      - value: small_fleet
+        label:
+          en_US: Small Fleet
+      - value: mid_size
+        label:
+          en_US: Mid-Size Fleet
+      - value: enterprise
+        label:
+          en_US: Enterprise Fleet
     label:
       en_US: Fleet tier
     human_description:
@@ -51,9 +61,15 @@ parameters:
     required: false
     default: all
     options:
-      - all
-      - for_hire
-      - private
+      - value: all
+        label:
+          en_US: All
+      - value: for_hire
+        label:
+          en_US: For-Hire
+      - value: private
+        label:
+          en_US: Private
     label:
       en_US: Authority class
     human_description:
